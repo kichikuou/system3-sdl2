@@ -55,6 +55,12 @@ private:
 
 		switch (cmd) {
 		// --- Game specific ---
+		case 3: {
+			int saved_rnd = RND;
+			exec_y(cmd, param);
+			RND = saved_rnd;
+			break;
+		}
 		case 11:
 			draw_status_panel(param);
 			break;
@@ -144,7 +150,6 @@ private:
 		// --- Shared with generic System3 ---
 		case 1:    // clear message window
 		case 2:    // clear variable group
-		case 3:    // wait with timeout
 		case 4:    // random number
 		case 7:    // clear a registered box
 		case 8:    // select string variable slot
