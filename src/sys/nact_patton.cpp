@@ -594,16 +594,23 @@ private:
 		return cg;
 	}
 
+	void ensure_tile_bank_3() {
+		if (!map_tile_cg[2]) {
+			map_tile_cg[2] = ags->create_offscreen(
+				SHEET_COLS * TILE_SIZE, SHEET_COLS * TILE_SIZE);
+			sdl::FillSurfaceRect(map_tile_cg[2].surface(), nullptr, 0);
+		}
+	}
+
 	// Y 51--53 load one of the three tile banks.  The first two always replace
 	// all 64 tiles.  For Y 53, Y 112,0 does the same, while Y 112,1--16
 	// selects one of the third bank's 4-tile slots.
 	void load_map_tile_bank(int bank, int page) {
-
 		CG cg = load_map_sheet(page);
 		if (!cg)
 			return;
 		map_palette_page = page;
-		if (bank != 2 || map_tile_bank_3_slot == 0) {
+		if (bank != 2) {
 			map_tile_cg[bank] = std::move(cg);
 			return;
 		}
@@ -612,16 +619,19 @@ private:
 			return;
 		}
 
-		if (!map_tile_cg[bank]) {
-			map_tile_cg[bank] = ags->create_offscreen(
-				SHEET_COLS * TILE_SIZE, SHEET_COLS * TILE_SIZE);
-			sdl::FillSurfaceRect(map_tile_cg[bank].surface(), nullptr, 0);
+		ensure_tile_bank_3();
+		if (map_tile_bank_3_slot == 0) {
+			sdl::FillSurfaceRect(map_tile_cg[2].surface(), nullptr, 0);
+			int w = std::min(cg.width(), SHEET_COLS * TILE_SIZE);
+			int h = std::min(cg.height(), SHEET_COLS * TILE_SIZE);
+			blit_sheet(map_tile_cg[2], cg, 0, 0, w, h, 0, 0, false);
+			return;
 		}
 
 		int first_tile = (map_tile_bank_3_slot - 1) * 4;
 		int dx = first_tile % SHEET_COLS * TILE_SIZE;
 		int dy = first_tile / SHEET_COLS * TILE_SIZE;
-		blit_sheet(map_tile_cg[bank], cg, 0, 0, 4 * TILE_SIZE, TILE_SIZE,
+		blit_sheet(map_tile_cg[2], cg, 0, 0, 4 * TILE_SIZE, TILE_SIZE,
 				   dx, dy, false);
 	}
 
@@ -1667,8 +1677,7 @@ private:
 	}
 
 	void decode_tile_bank(const uint8_t* image) {
-		if (!map_tile_cg[2])
-			map_tile_cg[2] = ags->create_offscreen(SHEET_COLS * TILE_SIZE, SHEET_COLS * TILE_SIZE);
+		ensure_tile_bank_3();
 		SDL_Surface* surface = map_tile_cg[2].surface();
 		for (int tile = 0; tile < TILES_PER_BANK; tile++) {
 			int tx = tile % SHEET_COLS * TILE_SIZE;
