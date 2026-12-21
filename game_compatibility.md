@@ -36,7 +36,7 @@ Game Compatibility
 | `little_vampire` | Little Vampire | |
 | `mugen` | 夢幻泡影 | |
 | `ningyo` | 人魚 -蘿子- | |
-| `nise_naguri` | にせなぐりまくりたわあ | Unsupported[^2] |
+| `nise_naguri` | にせなぐりまくりたわあ | |
 | `onlyyou` | Only You −世紀末のジュリエット達− | |
 | `onlyyou_demo` | Only You −世紀末のジュリエット達− デモ版 | |
 | `otome` | 乙女戦記 | |
@@ -63,9 +63,8 @@ Game Compatibility
 | `toushin2_sp` | 闘神都市2 そして、それから… | |
 | `yakata` | ALICEの館 | |
 | `yakata2` | ALICEの館II | 殴りまくりたわぁ and おかゆの逆襲 do not work |
-| `yakata3_cd` | アリスの館3 (CD) | にせなぐりまくりたわあ does not work |
-| `yakata3_fd` | アリスの館3 (FD) | にせなぐりまくりたわあ does not work |
+| `yakata3_cd` | アリスの館3 (CD) | |
+| `yakata3_fd` | アリスの館3 (FD) | |
 
 [^1]: This game is ported to System 3.5 and supported by
       [xsystem35](https://github.com/kichikuou/xsystem35-sdl2).
-[^2]: [Kichikuou on Web](https://kichikuou.github.io/web/) supports this game.
