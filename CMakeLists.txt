@@ -311,7 +311,7 @@ if(NINTENDO_SWITCH)
   nx_generate_nacp(system3.nacp
     NAME "system3"
     AUTHOR "kichikuou"
-    VERSION "1.8.0"
+    VERSION "1.9.0"
   )
 
   nx_create_nro(system3

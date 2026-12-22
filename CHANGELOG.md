@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.9.0 - 2026-12-22
+- Nise Naguri Makuri Tower is now playable.
+- Added SDL3 build support alongside SDL2.
+- Android: Migrated from SDL2 to SDL3.
+- Windows: Official binary now uses SDL3 (and dropped 32-bit build).
+- Windows: `-texthook print` now opens a console window automatically when stdout is not redirected.
+- Debugger: Load symbol files matching the game's scenario filename (e.g., `GDISK.DAT.symbols`, `ADISK.PAT.symbols`) instead of always `ADISK.DAT.symbols`.
+
 ## 1.8.0 - 2026-08-29
 - Gakuen King (PC-9801 / FM-TOWNS edition) is now playable.
 - Playlist audio files are now decoded by the built-in decoders, so SDL2_mixer

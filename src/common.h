@@ -7,7 +7,7 @@
 #ifndef _COMMON_H_
 #define _COMMON_H_
 
-#define SYSTEM3_VERSION "1.8.0"
+#define SYSTEM3_VERSION "1.9.0"
 
 #include <stdint.h>
 
