@@ -460,13 +460,13 @@ void NACT_Sys3::cmd_m()
 	if (1 <= tvar_index && tvar_index <= 10) {
 		tvar[tvar_index - 1] = string;
 	} else if (tvar_index == 31) {
-		sco.open(string.c_str());
+		sco.open(string);
 	} else if (tvar_index == 32) {
-		ags->set_cg_file(string.c_str());
+		ags->set_cg_file(string);
 	} else if (tvar_index == 33 && string.size() >= 3) {
-		mako->amus.open(string.c_str());
+		mako->amus.open(string);
 		string.replace(string.size() - 3, 3, "MDA");
-		mako->mda.open(string.c_str());
+		mako->mda.open(string);
 	} else if (tvar_index == 34) {
 		// mako->amse.open(string);
 	}

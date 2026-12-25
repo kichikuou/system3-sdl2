@@ -50,7 +50,7 @@ public:
 	int screen_width, screen_height;
 
 	// CG
-	void set_cg_file(const char *file_name);
+	void set_cg_file(const std::string& file_name);
 	void load_cg(int page, int transparent, uint8_t flags);
 	// Decodes a CG without drawing it, but still updates the palette.
 	CG load_cg_surface(int page, int transparent, uint8_t flags);

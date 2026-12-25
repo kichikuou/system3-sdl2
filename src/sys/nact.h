@@ -76,7 +76,7 @@ public:
 	// debugger accessors
 	uint16 get_var(int index) const { return var[index]; }
 	void set_var(int index, uint16_t value) { var[index] = value; }
-	const char* get_string(int index) const { return tvar[index].c_str(); }
+	const std::string& get_string(int index) const { return tvar[index]; }
 	void set_string(int index, const std::string& value) { tvar[index] = value; }
 
 protected:

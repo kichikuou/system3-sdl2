@@ -26,7 +26,7 @@ std::string savefile_name(int index) {
 	return name;
 }
 
-std::string FindFile(const std::string& dir, const char* filename) {
+std::string FindFile(const std::string& dir, const std::string& filename) {
 	std::string path = dir + "/" + filename;
 
 #ifndef _WIN32
@@ -36,7 +36,7 @@ std::string FindFile(const std::string& dir, const char* filename) {
 		return path;
 
 	while (struct dirent* entry = readdir(d)) {
-		if (strcasecmp(filename, entry->d_name) == 0)
+		if (strcasecmp(filename.c_str(), entry->d_name) == 0)
 			path = dir + "/" + entry->d_name;
 	}
 	closedir(d);
@@ -55,7 +55,7 @@ void FILEIO::set_savedir(const std::string& dir)
 
 int FILEIO::stat_save(int index, struct stat* buf)
 {
-	return stat(FindFile(savedir, savefile_name(index).c_str()).c_str(), buf);
+	return stat(FindFile(savedir, savefile_name(index)).c_str(), buf);
 }
 
 FILEIO::~FILEIO(void)
@@ -68,7 +68,7 @@ FILEIO::~FILEIO(void)
 }
 
 // static
-std::unique_ptr<FILEIO> FILEIO::open(const char *file_name, int mode)
+std::unique_ptr<FILEIO> FILEIO::open(const std::string& file_name, int mode)
 {
 	std::string path =
 		FindFile((mode & FILEIO_SAVEDATA) ? savedir : ".", file_name);
@@ -87,7 +87,7 @@ std::unique_ptr<FILEIO> FILEIO::open(const char *file_name, int mode)
 //static
 std::unique_ptr<FILEIO> FILEIO::open_save(int index, int mode)
 {
-	return open(savefile_name(index).c_str(), mode | FILEIO_SAVEDATA);
+	return open(savefile_name(index), mode | FILEIO_SAVEDATA);
 }
 
 std::string FILEIO::gets()

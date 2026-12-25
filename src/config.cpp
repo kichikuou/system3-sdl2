@@ -111,7 +111,7 @@ TexthookMode parse_texthook_mode(const char *s, int lineno = -1)
 
 void init_string(std::string& s, Encoding* encoding, const char *dflt)
 {
-	s = encoding->fromUtf8(s.empty() ? dflt : s.c_str());
+	s = encoding->fromUtf8(s.empty() ? std::string_view(dflt) : s);
 }
 
 }  // namespace

@@ -223,15 +223,15 @@ AGS::~AGS()
 	SDL_DestroyTexture(sdlTexture);
 }
 
-void AGS::set_cg_file(const char *file_name)
+void AGS::set_cg_file(const std::string& file_name)
 {
 	bmp_prefix = NULL;
 	if (game_id.sys_ver == 3) {
 		// あゆみちゃん物語 フルカラー実写版
-		if (!strcmp(file_name, "CGA000.BMP")) {
+		if (file_name == "CGA000.BMP") {
 			bmp_prefix = "CGA";
 			return;
-		} else if (!strcmp(file_name, "CGB000.BMP")) {
+		} else if (file_name == "CGB000.BMP") {
 			bmp_prefix = "CGB";
 			return;
 		}

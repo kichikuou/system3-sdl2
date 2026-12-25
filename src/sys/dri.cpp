@@ -11,7 +11,7 @@
 #include "fileio.h"
 #include "sdl_compat.h"
 
-void Dri::open(const char* file_name)
+void Dri::open(const std::string& file_name)
 {
 	link_table.clear();
 	fname = file_name;
@@ -39,7 +39,7 @@ std::vector<uint8> Dri::load(int page)
 		return {};
 
 	fname[0] = 'A' + disk_index - 1;
-	auto fio = FILEIO::open(fname.c_str(), FILEIO_READ_BINARY);
+	auto fio = FILEIO::open(fname, FILEIO_READ_BINARY);
 	if (!fio)
 		return {};
 

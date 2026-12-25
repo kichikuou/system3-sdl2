@@ -15,7 +15,7 @@ struct GameId;
 
 class Dri {
 public:
-	void open(const char* file_name);
+	void open(const std::string& file_name);
 	std::vector<uint8_t> load(int page);
 	bool loaded() const { return !link_table.empty(); }
 

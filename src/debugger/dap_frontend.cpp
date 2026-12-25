@@ -150,7 +150,7 @@ public:
 	}
 
 private:
-	Json create_source(const char *name) {
+	Json create_source(const std::string& name) {
 		Json source;
 		source["name"] = name;
 		if (!src_dir.empty())
@@ -159,7 +159,7 @@ private:
 		return source;
 	}
 
-	std::string format_string_value(const char* str) {
+	std::string format_string_value(std::string_view str) {
 		return "\"" + g_nact->encoding->toUtf8(str) + "\"";
 	}
 
@@ -380,7 +380,7 @@ private:
 		switch (args["variablesReference"].get<int>()) {
 		case VREF_GLOBALS:
 			{
-				int var = symbols.lookup_variable(args["name"].get<std::string>().c_str());
+				int var = symbols.lookup_variable(args["name"].get<std::string>());
 				if (var < 0) {
 					resp["success"] = false;
 					resp["message"] = "Invalid variable name";
@@ -449,7 +449,7 @@ private:
 	}
 
 	void cmd_evaluate(Json& args, Json& resp) {
-		int var = symbols.lookup_variable(args["expression"].get<std::string>().c_str());
+		int var = symbols.lookup_variable(args["expression"].get<std::string>());
 		if (var < 0) {
 			resp["success"] = false;
 			resp["message"] = "Invalid expression";
@@ -464,7 +464,7 @@ private:
 
 	void cmd_setBreakpoints(Json& args, Json& resp) {
 		const auto filename = args["source"]["name"].get<std::string>();
-		int page = symbols.src2page(filename.c_str());
+		int page = symbols.src2page(filename);
 
 		backend->delete_breakpoints_in_page(page);
 
@@ -499,7 +499,7 @@ private:
 			line = symbols.addr2line(page, addr);
 			item["id"] = bp_no;
 			item["verified"] = true;
-			item["source"] = create_source(filename.c_str());
+			item["source"] = create_source(filename);
 			item["line"] = line;
 		}
 	}

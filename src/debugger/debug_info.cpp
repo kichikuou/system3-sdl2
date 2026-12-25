@@ -166,9 +166,9 @@ void DebugInfo::load(const char *path) {
 	loaded_ = !srcs.empty() && !variables.empty();
 }
 
-int DebugInfo::src2page(const char *fname) const {
+int DebugInfo::src2page(const std::string& fname) const {
 	for (size_t i = 0; i < srcs.size(); i++) {
-		if (!strcasecmp(srcs[i].filename.c_str(), fname))
+		if (!strcasecmp(srcs[i].filename.c_str(), fname.c_str()))
 			return static_cast<int>(i);
 	}
 	return -1;
@@ -209,7 +209,7 @@ const char *DebugInfo::variable_name(int i) const {
 	return variables[i].c_str();
 }
 
-int DebugInfo::lookup_variable(const char *name) const {
+int DebugInfo::lookup_variable(std::string_view name) const {
 	for (size_t i = 0; i < variables.size(); i++) {
 		if (variables[i] == name)
 			return static_cast<int>(i);
