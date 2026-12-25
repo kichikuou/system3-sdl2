@@ -1,6 +1,7 @@
 #ifndef _SCENARIO_H_
 #define _SCENARIO_H_
 
+#include <string>
 #include <utility>
 #include <vector>
 #include <stdint.h>
@@ -35,7 +36,7 @@ public:
 	}
 	void ungetd() { addr_--; }
 	void skip_syseng_string(Encoding *enc, uint8_t terminator);
-	void get_syseng_string(char* buf, int size, Encoding *enc, uint8_t terminator);
+	std::string get_syseng_string(Encoding *enc, uint8_t terminator);
 
 	void label_call(int label);
 	size_t label_stack_size() const;

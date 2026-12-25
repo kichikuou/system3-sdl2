@@ -504,24 +504,22 @@ void NACT::cmd_x()
 
 void NACT::message(uint8_t first_byte)
 {
-	char buf[200];
+	std::string msg;
 	if (first_byte == '\'' || first_byte == '"') {  // SysEng
-		sco.get_syseng_string(buf, sizeof(buf), encoding.get(), first_byte);
+		msg = sco.get_syseng_string(encoding.get(), first_byte);
 	} else {
-		int i = 0;
 		uint8_t c = first_byte;
 		while (is_message(c)) {
 			int len = encoding->mblen(c);
-			buf[i++] = c;
+			msg.push_back(static_cast<char>(c));
 			for (int j = 1; j < len; ++j)
-				buf[i++] = sco.getd();
+				msg.push_back(static_cast<char>(sco.getd()));
 			c = sco.getd();
 		}
 		sco.ungetd();
-		buf[i] = '\0';
 	}
 
-	draw_text(buf, text_wait_enb);
+	draw_text(msg, text_wait_enb);
 
 	if (game_id.is_system1_dps()) {
 		if (!defining_menu_item()) {
@@ -532,7 +530,7 @@ void NACT::message(uint8_t first_byte)
 		msgskip->on_message(sco.page(), sco.current_addr());
 
 	// TODO: Convert hankaku to zenkaku
-	TRACE("%s", encoding->toUtf8(buf).c_str());
+	TRACE("%s", encoding->toUtf8(msg).c_str());
 }
 
 void NACT::text_wait()

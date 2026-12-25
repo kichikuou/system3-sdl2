@@ -53,20 +53,18 @@ void Scenario::skip_syseng_string(Encoding *enc, uint8_t terminator)
 	}
 }
 
-void Scenario::get_syseng_string(char* buf, int size, Encoding *enc, uint8_t terminator)
+std::string Scenario::get_syseng_string(Encoding *enc, uint8_t terminator)
 {
-	int i = 0;
+	std::string result;
 	for (uint8_t c = getd(); c != terminator; c = getd()) {
 		if (c == '\\')
 			c = getd();
 		int len = enc->mblen(c);
-		if (i + len >= size)
-			sys_error("String buffer overrun at %d:%04x", page_, cmd_addr_);
-		buf[i++] = c;
+		result.push_back(static_cast<char>(c));
 		for (int j = 1; j < len; ++j)
-			buf[i++] = getd();
+			result.push_back(static_cast<char>(getd()));
 	}
-	buf[i] = '\0';
+	return result;
 }
 
 void Scenario::label_call(int label)

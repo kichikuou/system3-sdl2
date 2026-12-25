@@ -447,9 +447,7 @@ void NACT_Sys3::cmd_m()
 
 	int d = sco.getd();
 	if (d == '\'' || d == '"') {  // SysEng
-		char buf[256];
-		sco.get_syseng_string(buf, sizeof(buf), encoding.get(), d);
-		string = buf;
+		string = sco.get_syseng_string(encoding.get(), d);
 	} else {
 		while(d != ':') {
 			string += static_cast<char>(d);
@@ -457,7 +455,7 @@ void NACT_Sys3::cmd_m()
 		}
 	}
 
-	TRACE("M %s:", encoding->toUtf8(string.c_str()).c_str());
+	TRACE("M %s:", encoding->toUtf8(string).c_str());
 
 	if (1 <= tvar_index && tvar_index <= 10) {
 		tvar[tvar_index - 1] = string;
